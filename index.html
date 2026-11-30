@@ -88,7 +88,8 @@ nav a:hover,nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
 .zone-tip{position:absolute;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font-size:.8rem;font-weight:500;padding:4px 8px;border-radius:5px;opacity:0;transition:opacity .15s;white-space:nowrap;translate:12px 14px}
 .zone-tip.show{opacity:1}
 
-.bubble{position:absolute;left:86%;top:0;z-index:8;background:#fff;color:var(--ink);padding:11px 15px;border-radius:12px 12px 12px 3px;font-weight:500;font-size:.98rem;line-height:1.35;width:max-content;max-width:230px;box-shadow:0 18px 30px -14px rgba(5,9,70,.55);transform-origin:0 100%}
+.bubble.off{opacity:0;visibility:hidden;transform:translateY(6px) scale(.96)}
+.bubble{transition:opacity .35s,visibility .35s,transform .35s;position:absolute;left:86%;top:0;z-index:8;background:#fff;color:var(--ink);padding:11px 15px;border-radius:12px 12px 12px 3px;font-weight:500;font-size:.98rem;line-height:1.35;width:max-content;max-width:230px;box-shadow:0 18px 30px -14px rgba(5,9,70,.55);transform-origin:0 100%}
 .bubble.pop{animation:bub .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bub{from{transform:scale(.7);opacity:0}}
 @media (max-width:760px){.bubble{left:50%;top:auto;bottom:102%;translate:-50% 0;border-radius:12px;transform-origin:50% 100%;text-align:center;max-width:250px}}
@@ -414,6 +415,39 @@ html{scroll-behavior:smooth}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
 .rv.in{opacity:1;transform:none}
 .case.rv.in .cover{transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+/* ---------- celular ---------- */
+.skills-m{display:none}
+.rdemo-touch{display:none}
+@media (max-width:760px){
+  .orbit{display:none}
+  .scene{height:auto !important;margin-top:20px !important;padding-top:96px}
+  .stage{width:min(72vw,280px)}
+  .hint{display:none}
+  .skills-m{display:block;width:100%;overflow:hidden;margin:20px 0 0;position:relative;z-index:5;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+  .sk-track{display:flex;width:max-content;animation:skMarq 26s linear infinite}
+  .sk-set{display:flex}
+  .sk-set span{font-size:.92rem;color:rgba(255,255,255,.78);white-space:nowrap}
+  .sk-set span::after{content:"/";margin:0 14px;color:rgba(255,255,255,.35)}
+  .ctas{margin-top:22px}
+  .ctas .btn-lg{padding:14px 20px;font-size:1rem}
+  .hero{min-height:auto;padding-bottom:56px}
+  .case .cover img{object-fit:contain}
+  .case .year{white-space:nowrap}
+  .rdemo-touch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .rdemo-touch .btn{flex:1 1 auto;justify-content:center}
+  .rdemo-touch [hidden]{display:none !important}
+  .rdemo .hot{pointer-events:none}
+  .rdemo .hot.tg::after{border-width:2px}
+  .jr{grid-template-columns:1fr 1fr;row-gap:18px}
+  .jr::before,.jr-run{display:none}
+  .fid{grid-template-columns:1fr;min-width:0;gap:20px}
+  .fid figure:not(:last-child)::after{display:none}
+  .fcard{max-width:320px}
+  .diag{padding:12px}
+  .cs-stats{padding-top:40px}
+}
+@keyframes skMarq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.sk-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.sk-set[aria-hidden]{display:none}.sk-set{flex-wrap:wrap;justify-content:center}.skills-m{-webkit-mask-image:none;mask-image:none}}
 /* diagramas */
 .fid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;min-width:560px}
 .fid figure{margin:0;position:relative}
@@ -469,6 +503,7 @@ html{scroll-behavior:smooth}
           <div class="bubble" id="bubble" role="status" aria-live="polite">Teste de usabilidade: clica no meu rosto e vê o que acontece.</div>
         </div>
       </div>
+      <div class="skills-m" id="skills-m" aria-label="Habilidades"><div class="sk-track"></div></div>
       <div class="ctas">
         <a class="btn btn-white btn-lg" href="#portfolio" data-say="Aqui tem problema real, processo e resultado medido.">Ver portfólio
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -906,6 +941,11 @@ function renderRich(p){
           <button class="hot bt" data-a="lose" style="left:57.1%;top:79%" aria-label="Pausar y perder ventas"></button>
           <div class="rdemo-toast" id="rdemo-toast"></div>
         </div>
+        <div class="rdemo-touch">
+          <button class="btn btn-line" data-t="tg">Tentar pausar a campanha</button>
+          <button class="btn btn-line" data-t="keep" hidden>Mantener activa</button>
+          <button class="btn btn-line" data-t="lose" hidden>Pausar y perder ventas</button>
+        </div>
         <div class="rdemo-bar"><span id="rdemo-hint">Experimente: clique no botão da campanha marcada como <b>aprendiendo</b>.</span><span>Tela real do Mercado Ads</span></div>
         <div class="why3">${R.decisoes.map(([h,x])=>`<div><h4>${h}</h4><p>${esc(x)}</p></div>`).join("")}</div>
       </section>
@@ -990,6 +1030,14 @@ function renderRich(p){
   let rt;
   const rmsg = m => { rtoast.textContent = m; rtoast.classList.add("show"); clearTimeout(rt); rt = setTimeout(()=>rtoast.classList.remove("show"), 2400); };
   rd.querySelector(".hot.tg").addEventListener("click", ()=>{ rd.classList.add("ask"); rhint.innerHTML = "Esse é o modal que aparece. Escolha uma das opções."; });
+  const tbtn = k => document.querySelector(`.rdemo-touch [data-t="${k}"]`);
+  const syncTouch = ()=>{ const ask = rd.classList.contains("ask"); tbtn("tg").hidden = ask; tbtn("keep").hidden = !ask; tbtn("lose").hidden = !ask; };
+  document.querySelector(".rdemo-touch").addEventListener("click", e=>{
+    const b = e.target.closest("[data-t]"); if(!b) return;
+    if(b.dataset.t==="tg") rd.querySelector(".hot.tg").click(); else rd.querySelector(`.hot.bt[data-a="${b.dataset.t}"]`).click();
+    syncTouch();
+  });
+  new MutationObserver(syncTouch).observe(rd, {attributes:true, attributeFilter:["class"]});
   rd.querySelectorAll(".hot.bt").forEach(b=>b.addEventListener("click", ()=>{
     rd.classList.remove("ask"); rd.classList.add("done");
     if(b.dataset.a==="keep"){ rmsg("A campanha continua aprendendo"); rhint.innerHTML = "O modal dá contexto e <b>deixa a decisão com o vendedor</b>. Clique de novo para repetir."; }
@@ -1347,6 +1395,9 @@ memo.addEventListener("click", e=>{
   avatar.tocar(REACAO_DA_ZONA[z]);
 });
 
+/* no celular, as habilidades aparecem paradas, em linha */
+{ const itens = HABILIDADES_ORBITA.map(([n])=>`<span>${esc(n)}</span>`).join("");
+  $("#skills-m .sk-track").innerHTML = `<div class="sk-set">${itens}</div><div class="sk-set" aria-hidden="true">${itens}</div>`; }
 /* Habilidades em órbita */
 const tags = HABILIDADES_ORBITA.map(([t,frase],i)=>{
   const b=document.createElement("button");
@@ -1372,8 +1423,8 @@ hero.addEventListener("pointerdown", e=>{
 hero.addEventListener("pointermove", e=>{ if(!dragging) return; lastDX=e.clientX-dragX; dragX=e.clientX; rot+=lastDX*.006; vel=lastDX*.006; });
 const stopDrag=()=>{ if(dragging){ dragging=false; hero.style.cursor=""; } };
 hero.addEventListener("pointerup", stopDrag); hero.addEventListener("pointercancel", stopDrag);
-addEventListener("pointermove", e=>{ px=e.clientX; py=e.clientY; lastMove=performance.now(); });
-addEventListener("pointerdown", e=>{ px=e.clientX; py=e.clientY; lastMove=performance.now(); });
+addEventListener("pointermove", e=>{ if(e.pointerType!=="mouse") return; px=e.clientX; py=e.clientY; lastMove=performance.now(); });
+addEventListener("pointerdown", e=>{ if(e.pointerType!=="mouse") return; px=e.clientX; py=e.clientY; lastMove=performance.now(); });
 
 let heroVisivel = true;
 new IntersectionObserver(es=>{ heroVisivel = es[0].isIntersecting; }).observe(hero);
@@ -1416,9 +1467,17 @@ function tick(t){
 }
 requestAnimationFrame(tick);
 
-function falar(txt){ if(bubble.textContent===txt) return; bubble.textContent=txt; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop"); }
+/* o balão aparece só por alguns segundos e some */
+let balaoT;
+function falar(txt, dur=3800){
+  const igual = bubble.textContent===txt && !bubble.classList.contains("off");
+  bubble.textContent = txt; bubble.classList.remove("off");
+  if(!igual){ bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop"); }
+  clearTimeout(balaoT); balaoT = setTimeout(()=>bubble.classList.add("off"), dur);
+}
 document.querySelectorAll("[data-say]").forEach(b=>{ b.addEventListener("pointerenter",()=>falar(b.dataset.say)); b.addEventListener("focus",()=>falar(b.dataset.say)); });
-if(matchMedia("(hover: none)").matches) bubble.textContent="Teste de usabilidade: toca no meu rosto e vê o que acontece.";
+bubble.classList.add("off");
+setTimeout(()=>falar(matchMedia("(hover: none)").matches ? "Teste de usabilidade: toca no meu rosto e vê o que acontece." : "Teste de usabilidade: clica no meu rosto e vê o que acontece.", 5500), 1200);
 
 
 
