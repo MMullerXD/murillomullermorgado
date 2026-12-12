@@ -527,7 +527,7 @@ html{scroll-behavior:smooth}
         <div class="cases" id="cases"></div>
       </div>
       <div class="sec" id="artigos">
-        <div class="sec-head"><h2>Artigos</h2></div>
+        <div class="sec-head"><h2>Artigos</h2><a class="btn btn-line" id="ver-todos" href="#todos-artigos">Ver todos os artigos</a></div>
         <ul class="arts" id="latest"></ul>
       </div>
       <div class="sec vid" id="videos">
@@ -539,6 +539,20 @@ html{scroll-behavior:smooth}
         </a>
       </div>
       <div id="contato" class="band-slot"></div>
+      <div class="foot-slot"></div>
+    </div>
+  </section>
+
+  <!-- TODOS OS ARTIGOS -->
+  <section data-view="todos">
+    <div class="page-head"><div class="wrap"><div>
+      <a class="back" href="#artigos" id="todos-back"></a>
+      <h1 class="page-title">Artigos</h1>
+      <p>Textos sobre UX, produto e o dia a dia de quem desenha, a partir do que eu vivo no trabalho.</p>
+    </div></div></div>
+    <div class="wrap">
+      <div class="sec" style="padding-top:64px"><ul class="arts big" id="allArts"></ul></div>
+      <div class="band-slot"></div>
       <div class="foot-slot"></div>
     </div>
   </section>
@@ -612,6 +626,56 @@ const PROJETOS = [
     } },
 ];
 const ARTIGOS = [
+  {id:"decisao-sem-dados", titulo:"Como defender uma decisão de design quando você não tem dados?", tema:"Processo e decisão", tempo:"5 min", data:"Dez 2026", capa:4,
+   resumo:"Sobre a diferença entre decidir sem dados e decidir sem fundamento, e como levar esse raciocínio para a conversa.",
+   rapido:[
+    "Muitas decisões de design não têm pesquisa ou métrica por trás, e aí a discussão sobre usabilidade pode virar disputa de preferência ou de cargo.",
+    "Sem dados, a percepção do designer também é uma hipótese. A diferença está em decidir sem dados e decidir sem fundamento.",
+    "Em vez de dizer que algo é mais intuitivo, vale explicar o raciocínio: o que levou à escolha, que dificuldade ela evita e como se conecta ao resto da experiência.",
+    "Estética também é experiência. O problema é priorizar uma característica sem olhar o impacto nas outras.",
+    "Nem toda decisão precisa do mesmo nível de evidência, mas é preciso reconhecer a incerteza de cada uma. Uma mudança pequena num fluxo de pagamento pode pedir validação.",
+    "O objetivo não é provar que o designer está certo, e sim fazer com que a melhor decisão possível seja tomada."
+   ],
+   corpo:[
+    "Nem toda decisão de design é acompanhada de uma pesquisa, um teste de usabilidade ou uma métrica que comprove sua eficácia.",
+    "Na rotina de um Product Designer, principalmente em demandas menores ou com prazos mais curtos, muitas decisões são tomadas com base no conhecimento do produto, em princípios de usabilidade e no repertório do profissional.",
+    "Mas o que acontece quando precisamos defender essas decisões?",
+    "Imagine uma reunião em que duas soluções são apresentadas. Uma delas prioriza a simplicidade do fluxo, enquanto a outra é considerada visualmente mais atraente.",
+    "O designer acredita que a primeira oferece uma experiência melhor, mas outras pessoas envolvidas na decisão preferem a segunda.",
+    "Sem dados que permitam comparar as duas experiências, como decidir qual caminho seguir?",
+    "É nesse momento que uma discussão sobre usabilidade pode acabar se tornando uma discussão sobre preferências pessoais.",
+    "E, dependendo de como a empresa está estruturada, a opinião de quem ocupa um cargo mais alto pode acabar tendo mais peso na decisão.",
+    "Mas também precisamos olhar para o outro lado. Se o designer acredita que determinada solução oferece uma experiência melhor, mas não possui dados que comprovem isso, sua percepção também não deixa de ser uma hipótese.",
+    "Então, o que diferencia essas opiniões?",
+    {q:"Acredito que exista uma diferença importante entre tomar uma decisão sem dados e tomar uma decisão sem fundamento."},
+    "Imagine que precisamos inserir uma nova informação em uma interface. Existem diferentes lugares onde ela poderia ser posicionada, mas o designer decide colocá-la próxima de outras informações relacionadas ao mesmo assunto.",
+    "Essa decisão pode ter sido tomada considerando a organização do conteúdo, a consistência da interface e o caminho que o usuário provavelmente percorrerá.",
+    "Não existem necessariamente dados que comprovem que aquele é o melhor lugar, mas existe um raciocínio por trás da escolha.",
+    "E talvez seja justamente esse raciocínio que precisamos aprender a comunicar melhor.",
+    "Em vez de simplesmente dizer que uma solução é mais intuitiva, podemos explicar o que nos levou a acreditar nisso, quais dificuldades estamos tentando evitar e como aquela decisão se relaciona com o restante da experiência.",
+    "Isso também permite que pessoas de outras áreas compreendam aspectos que talvez não tenham considerado inicialmente.",
+    "Outro ponto interessante é a relação entre UI e UX nessas discussões.",
+    "Uma interface visualmente mais atraente não necessariamente oferece uma experiência melhor. Da mesma forma, uma interface que prioriza a usabilidade não precisa deixar de ser visualmente agradável.",
+    "A estética também faz parte da experiência e pode influenciar a percepção de qualidade e confiança do usuário.",
+    "O problema está em priorizar uma característica sem considerar o impacto que essa escolha pode ter sobre as demais.",
+    "Se uma solução é visualmente mais interessante, mas adiciona etapas, dificulta o acesso a uma informação ou quebra um padrão que o usuário já conhece, precisamos entender se essa troca realmente faz sentido.",
+    "Mas por que não simplesmente validar todas essas decisões com usuários?",
+    "Na prática, sabemos que nem sempre isso é possível.",
+    "Existem demandas que precisam ser resolvidas no mesmo dia. Outras possuem um impacto tão pequeno que dedicar vários dias a uma pesquisa talvez não seja proporcional ao problema que estamos tentando resolver.",
+    "Além disso, cada empresa possui uma cultura, uma estrutura de produto e uma facilidade diferente de acesso aos usuários.",
+    "Acredito que um dos desafios do designer seja justamente entender quando uma decisão pode ser tomada com base no repertório profissional e quando ela precisa de uma validação mais aprofundada.",
+    "Uma demanda pequena, por exemplo, não significa necessariamente uma demanda de baixo impacto. Uma simples alteração em um fluxo de pagamento pode ter consequências muito maiores do que uma mudança visual em uma tela pouco acessada.",
+    "Nesses casos, mesmo que a solução seja simples de implementar, pode fazer sentido realizar uma validação com usuários.",
+    "Já em situações de menor risco, podemos recorrer a padrões existentes no produto, pesquisas anteriores, princípios de usabilidade ou até mesmo acompanhar o comportamento dos usuários após a implementação.",
+    "O importante é entender que não precisamos ter o mesmo nível de evidência para todas as decisões, mas precisamos reconhecer o nível de incerteza de cada uma delas.",
+    "Também acredito que defender uma decisão de design não deveria significar tentar convencer outras pessoas de que estamos certos.",
+    "Outras áreas podem trazer conhecimentos sobre o negócio, o mercado e os próprios usuários que não necessariamente temos. E, em alguns casos, esses conhecimentos podem mudar completamente nossa percepção sobre uma solução.",
+    "Talvez o papel do designer nessas discussões seja menos sobre defender a própria solução e mais sobre garantir que os impactos na experiência do usuário sejam considerados antes de uma decisão ser tomada.",
+    "Nem sempre teremos dados suficientes. Nem sempre teremos tempo para validar. E nem sempre a solução que consideramos melhor será a escolhida.",
+    "Mas podemos tornar essas discussões menos subjetivas ao explicar nossos critérios, reconhecer nossas hipóteses e entender os riscos envolvidos em cada decisão.",
+    "No fim, acho que existe uma diferença entre defender uma solução porque fomos nós que a criamos e defender o raciocínio que nos levou até ela.",
+    {q:"O objetivo não deveria ser provar que o designer está certo, mas fazer com que a melhor decisão possível seja tomada, mesmo quando ainda não temos todas as respostas."}
+   ]},
   {id:"produto-para-todo-mundo", titulo:"Como projetar um produto quando seu público-alvo é todo mundo?", tema:"Produto e serviço público", tempo:"6 min", data:"Dez 2026", capa:3,
    resumo:"O que muda no trabalho de Product Design quando você não pode escolher quem vai usar o seu produto.",
    rapido:[
@@ -943,6 +1007,24 @@ const CAPAS_ART = [
       <text x="452" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">042</text>
     </g></g>
   </g>`],
+  /* 4: capa do artigo sobre defender decisões de design (tipográfica) */
+  ["#F0ECE4", `<g font-family="Geist, Helvetica, Arial, sans-serif">
+    <text x="44" y="58" font-size="15" font-weight="500" fill="#6B6A66">Artigo 05, sobre decisões de design</text>
+    <text x="40" y="168" font-size="58" font-weight="700" fill="#A9A6A0" letter-spacing="-3">sem dados,</text>
+    <text x="40" y="250" font-size="58" font-weight="700" fill="#141414" letter-spacing="-3">com critério.</text>
+    <g fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="430" y="104" width="64" height="110" rx="10" stroke="#2431D8"/>
+      <rect x="440" y="118" width="44" height="7" rx="3.5" fill="#2431D8" stroke="none" opacity=".35"/>
+      <rect x="440" y="132" width="30" height="7" rx="3.5" fill="#2431D8" stroke="none" opacity=".35"/>
+      <rect x="440" y="190" width="44" height="14" rx="4" fill="#2431D8" stroke="none"/>
+      <rect x="506" y="104" width="64" height="110" rx="10" stroke="#BDB9B1"/>
+      <rect x="516" y="116" width="44" height="34" rx="4" fill="#D9D5CD" stroke="none"/>
+      <rect x="516" y="158" width="36" height="7" rx="3.5" fill="#D9D5CD" stroke="none"/>
+      <rect x="516" y="190" width="44" height="14" rx="4" fill="#D9D5CD" stroke="none"/>
+    </g>
+    <text x="462" y="238" text-anchor="middle" font-size="14" font-weight="600" fill="#2431D8">A</text>
+    <text x="538" y="238" text-anchor="middle" font-size="14" font-weight="600" fill="#A9A6A0">B</text>
+  </g>`],
   /* antigas */
 
   /* Figma: prancheta vazia e um documento na frente */
@@ -986,6 +1068,8 @@ const footHTML = `<div class="foot"><span>© 2026 Murillo Muller</span><span>Fei
 
 $("#cases").innerHTML = PROJETOS.map(caseHTML).join("");
 $("#latest").innerHTML = ARTIGOS.slice(0,3).map(a=>artHTML(a,false)).join("");
+if(ARTIGOS.length<=3) $("#ver-todos").remove();
+$("#todos-back").innerHTML = `${ARROW_L} Voltar para o início`;
 if($("#allArts")) $("#allArts").innerHTML = ARTIGOS.map(a=>artHTML(a,true)).join("");
 document.querySelectorAll(".band-slot").forEach(s=>s.innerHTML = bandHTML());
 document.querySelectorAll(".foot-slot").forEach(s=>s.innerHTML = footHTML);
@@ -1280,7 +1364,7 @@ function renderArtigo(a){
   const outros = ARTIGOS.filter(x=>x!==a).slice(0,2);
   $("#artView").innerHTML = `
     <div class="d-head"><div class="wrap">
-      <a class="back" href="#artigos">${ARROW_L} Voltar para artigos</a>
+      <a class="back" href="${ARTIGOS.length>3?"#todos-artigos":"#artigos"}">${ARROW_L} Voltar para artigos</a>
       <h1 class="d-title">${esc(a.titulo)}</h1>
       <dl class="facts"><div><dt>Escrito por</dt><dd>Murillo Muller Morgado</dd></div><div><dt>Publicado</dt><dd>${a.data}</dd></div><div><dt>Leitura</dt><dd>${a.tempo}</dd></div></dl>
     </div></div>
@@ -1359,6 +1443,7 @@ function route(){
   let next = "inicio", alvo = null;
   if(h.startsWith("case-")){ const p=PROJETOS.find(x=>"case-"+x.id===h); if(p){ next="case"; renderCase(p); } }
   else if(h.startsWith("artigo-")){ const a=ARTIGOS.find(x=>"artigo-"+x.id===h); if(a){ next="artigo"; renderArtigo(a); } }
+  else if(h==="todos-artigos") next="todos";
   else if(["portfolio","artigos","contato","videos"].includes(h)) alvo=h;
   const changed = next!==view || next==="case" || next==="artigo";
   view = next;
@@ -1366,7 +1451,7 @@ function route(){
     const on = s.dataset.view===view; s.classList.toggle("on", on);
     if(on && changed && !reduce){ s.classList.remove("view-in"); void s.offsetWidth; s.classList.add("view-in"); }
   });
-  const navKey = view==="artigo" ? "artigos" : view==="case" ? "portfolio" : alvo;
+  const navKey = (view==="artigo"||view==="todos") ? "artigos" : view==="case" ? "portfolio" : alvo;
   document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navKey) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
   if(changed) window.scrollTo(0,0);
   if(alvo) irPara(alvo, changed ? 120 : 0);
