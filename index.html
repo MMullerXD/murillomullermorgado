@@ -626,6 +626,46 @@ const PROJETOS = [
     } },
 ];
 const ARTIGOS = [
+  {id:"bastidores-claude", titulo:"Bastidores: como eu uso o Claude no meu dia a dia como Product Designer", tema:"Processo e IA", tempo:"5 min", data:"Dez 2026", capa:5,
+   resumo:"Do momento em que recebo uma demanda até a entrega para o time de desenvolvimento, e onde a IA entra em cada etapa.",
+   rapido:[
+    "Antes de qualquer tela, uso o Claude para entender a demanda, muitas vezes conversando por voz. Mandar a transcrição da reunião ajuda a não esquecer detalhes.",
+    "Defino o objetivo antes de pedir telas e dou um norte claro, como propostas mais contextuais ou mais objetivas. Sem direção, o refinamento cresce muito.",
+    "Quando faltam ideias, peço várias telas em baixa fidelidade bem diferentes, não para escolher uma, mas para me inspirar.",
+    "O Figma virou o lugar de ajustes finos e documentação. Como o Claude lê o design system, o que ele gera já segue os nossos padrões.",
+    "No handoff, salvei o meu formato como uma skill. Pedir só \"crie um handoff\" costuma gerar informação demais.",
+    "A ferramenta acelera, mas não substitui o entendimento do problema: é preciso saber o que você quer e aonde quer chegar."
+   ],
+   corpo:[
+    "Muita gente pergunta como a IA entra, na prática, no trabalho de um designer. Neste artigo eu abro os bastidores do meu processo, desde o momento em que recebo uma demanda até a entrega para o time de desenvolvimento. O Claude participa de todas as etapas, mas não do jeito que muita gente imagina.",
+    {h:"Antes do design: entender a demanda"},
+    "O Claude entra no meu processo antes mesmo de qualquer tela.",
+    "Quando chega uma tarefa nova, minha maior dificuldade costuma ser entender todo o contexto. Às vezes é um fluxo que eu não conheço bem. Outras vezes não lembro todos os detalhes que foram discutidos na reunião. Então, o primeiro passo é pedir para o Claude me ajudar a organizar as informações e entender o que eu preciso fazer de fato.",
+    "Muitas vezes eu converso com ele por voz, como se estivesse falando com a pessoa que me passou a demanda. Nessa conversa eu entendo melhor o problema e ainda gero novas ideias. Funciona como um brainstorm.",
+    "Uma dica que ajuda muito: se a demanda foi passada numa reunião online, baixe a transcrição da chamada e envie para o Claude. Assim ele tem o contexto completo do que foi conversado e consegue apontar detalhes que você talvez tenha esquecido.",
+    "Depois, levo tudo para o Figma e organizo em cards. Assim, aquela conversa vira algo visual, que eu consigo enxergar e consultar.",
+    {h:"Definir o objetivo antes de gerar telas"},
+    "Com a demanda organizada, ainda não peço telas. Primeiro defino qual objetivo quero atingir.",
+    "Um exemplo simples: preciso adicionar uma informação nova em uma página. Antes de gerar qualquer coisa, eu me pergunto qual é o propósito dela. Faz mais sentido apresentá-la de forma contextual ou objetiva? Ela serve para orientar uma ação ou para dar conhecimento ao usuário?",
+    "Com isso claro, eu dou um norte para o Claude. Por exemplo: \"crie três propostas, uma mais contextual e outra mais objetiva\", com alguns exemplos do que espero em cada uma.",
+    "Esse passo faz toda a diferença. Quando o Claude cria sem direção, ele às vezes não entende a intenção e entrega algo que não tem nada a ver, e aí o tempo de refinamento cresce muito.",
+    {h:"Quando faltam ideias: explorar em baixa fidelidade"},
+    "Tem dias em que estou sem ideia mesmo. Nesses casos, faço o contrário: peço quatro ou cinco telas em baixa fidelidade, totalmente diferentes umas das outras.",
+    "O objetivo não é escolher uma delas, e sim me inspirar. Ao ver as opções, muitas vezes penso \"essa proposta é legal, eu não estava pensando por esse caminho\". A partir disso, vou filtrando, combinando ideias e refinando.",
+    {h:"O novo papel do Figma"},
+    "Hoje eu não uso mais o Figma para criar telas manualmente. A criação fica com o Claude. O Figma virou o lugar de duas coisas: ajustes finos e documentação.",
+    "O que torna isso possível é que o meu design system está no Figma e o Claude consegue ler o Figma. Assim, o que ele gera já respeita os componentes e os padrões que usamos.",
+    "Isso faz ainda mais sentido no meu contexto. Minha área é pequena e não temos uma equipe enorme para manter tudo documentado, como numa grande empresa. O Claude compensa boa parte desse esforço.",
+    {h:"O handoff: o Claude segue o meu padrão"},
+    "Quando as propostas estão refinadas e, muitas vezes, já validadas com o time, chega a hora do handoff. Crio um arquivo separado e peço ajuda ao Claude para montá-lo.",
+    "O detalhe importante: eu já tenho um formato de handoff definido e salvei esse padrão como uma skill do Claude. Ele segue as instruções e monta o handoff exatamente do jeito que eu quero.",
+    "Isso importa porque, se você só pedir \"crie um handoff\", o Claude tende a gerar cards e informações demais. Em vez de ajudar, isso pode atrapalhar o time de desenvolvimento. Saber o que você quer no handoff é o que faz ele funcionar.",
+    {h:"Para quem quer começar a trabalhar assim"},
+    "Meu principal conselho é: entenda o que você está fazendo.",
+    {q:"Tudo o que eu faço com o Claude eu conseguiria fazer à mão. A diferença é o tempo."},
+    "A ferramenta acelera o trabalho, mas não substitui o seu entendimento do problema. Para tirar o melhor dela, você precisa saber o que quer e aonde quer chegar.",
+    "Cada empresa tem seus próprios processos, e é preciso adaptar esse fluxo à sua realidade. Mas, com clareza sobre o objetivo, o Claude se torna um parceiro que ajuda demais e entrega um ótimo resultado."
+   ]},
   {id:"decisao-sem-dados", titulo:"Como defender uma decisão de design quando você não tem dados?", tema:"Processo e decisão", tempo:"5 min", data:"Dez 2026", capa:4,
    resumo:"Sobre a diferença entre decidir sem dados e decidir sem fundamento, e como levar esse raciocínio para a conversa.",
    rapido:[
@@ -1024,6 +1064,23 @@ const CAPAS_ART = [
     </g>
     <text x="462" y="238" text-anchor="middle" font-size="14" font-weight="600" fill="#2431D8">A</text>
     <text x="538" y="238" text-anchor="middle" font-size="14" font-weight="600" fill="#A9A6A0">B</text>
+  </g>`],
+  /* 5: capa do artigo de bastidores com o Claude (tipográfica) */
+  ["#F0ECE4", `<g font-family="Geist, Helvetica, Arial, sans-serif">
+    <text x="44" y="58" font-size="15" font-weight="500" fill="#6B6A66">Artigo 06, bastidores do meu processo de design</text>
+    <text x="40" y="168" font-size="58" font-weight="700" fill="#A9A6A0" letter-spacing="-3">bastidores</text>
+    <text x="40" y="250" font-size="58" font-weight="700" fill="#141414" letter-spacing="-3">com o Claude.</text>
+    <g transform="translate(424 92)">
+      <rect width="148" height="170" rx="12" fill="#FBF9F5" stroke="#CFCBC3" stroke-width="2"/>
+      <circle cx="16" cy="16" r="3.5" fill="#D9D5CD"/><circle cx="28" cy="16" r="3.5" fill="#D9D5CD"/><circle cx="40" cy="16" r="3.5" fill="#D9D5CD"/>
+      <line x1="0" y1="30" x2="148" y2="30" stroke="#E4E0D8" stroke-width="2"/>
+      <rect x="40" y="42" width="96" height="30" rx="9" fill="#2431D8"/>
+      <text x="50" y="55" font-size="9" font-weight="600" fill="#fff">crie 3 propostas,</text>
+      <text x="50" y="66" font-size="9" font-weight="600" fill="#fff">uma mais objetiva…</text>
+      <rect x="12" y="82" width="86" height="7" rx="3.5" fill="#D9D5CD"/>
+      <rect x="12" y="94" width="62" height="7" rx="3.5" fill="#D9D5CD"/>
+      ${[0,1,2].map(i=>`<rect x="${12+i*44}" y="112" width="36" height="46" rx="5" fill="none" stroke="#BDB9B1" stroke-width="2"/><rect x="${18+i*44}" y="120" width="24" height="5" rx="2.5" fill="#D9D5CD"/><rect x="${18+i*44}" y="144" width="24" height="7" rx="2" fill="${i===1?'#2431D8':'#D9D5CD'}"/>`).join("")}
+    </g>
   </g>`],
   /* antigas */
 
